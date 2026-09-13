@@ -16,10 +16,10 @@ public sealed partial class MainViewModel : ViewModelBase
         NavigationBarViewModel navigationBarViewModel,
         INavigator navigator,
         IProgressService progressService,
-        ISafeExecuteWrapper safeExecuteWrapper,
+        ViewModelServices services,
         Gaia.Services.IServiceProvider serviceProvider
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         Stack = stackViewModel;
         NavigationBar = navigationBarViewModel;

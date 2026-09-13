@@ -1,11 +1,12 @@
 ﻿<Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:s="clr-namespace:Inanna.Services;assembly=Inanna"
         xmlns:m="clr-namespace:Diocles.Models;assembly=Diocles"
-        xmlns:hm="clr-namespace:Hestia.Contract.Models;assembly=Hestia.Contract">
+        xmlns:hm="clr-namespace:Hestia.Contract.Models;assembly=Hestia.Contract"
+        xmlns:s="clr-namespace:Inanna.Converters;assembly=Inanna"
+        xmlns:c="clr-namespace:Inanna.Services;assembly=Inanna">
     <Style Selector="ListBox.change-order">
         <Setter Property="ItemTemplate">
-            <s:SelectorDataTemplate>
+            <c:SelectorDataTemplate>
                 <DataTemplate x:DataType="m:ToDoNotify">
                     <TextBlock Classes="text-wrap"
                                Text="{Binding Name}"
@@ -15,7 +16,7 @@
                                Classes.completed="{Binding Status, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.Completed}}"
                                Classes.coming-soon="{Binding Status, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.ComingSoon}}" />
                 </DataTemplate>
-            </s:SelectorDataTemplate>
+            </c:SelectorDataTemplate>
         </Setter>
     </Style>
 </Styles>

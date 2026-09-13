@@ -8,9 +8,9 @@
              xmlns:cui="clr-namespace:Cromwell.Ui;assembly=Cromwell"
              xmlns:dui="clr-namespace:Diocles.Ui;assembly=Diocles"
              xmlns:cu="clr-namespace:Cai.Ui;assembly=Cai"
-             xmlns:ip="https://github.com/MahApps/IconPacks.Avalonia"
-             xmlns:s="clr-namespace:Inanna.Services;assembly=Inanna"
              xmlns:pui="clr-namespace:Pheidippides.Ui;assembly=Pheidippides"
+             xmlns:ip="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent"
+             xmlns:s="clr-namespace:Inanna.Converters;assembly=Inanna"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Sprava.Ui.PaneView"
              x:DataType="ui:PaneViewModel"
@@ -23,7 +23,7 @@
                         <TextBlock Classes="align-left-center text-wrap" Text="{Binding AppState.User.Login}" />
                         <Button Grid.Column="1"
                                 Classes="mini p-5"
-                                Content="{ip:MaterialDesign Close}"
+                                Content="{ip:SymbolIcon Dismiss}"
                                 Command="{Binding $parent[ui:PaneView].ViewModel.SpravaCommands.HidePaneCommand}" />
                     </Grid>
                 </c:GroupBoxControl.Header>
@@ -37,11 +37,11 @@
                                 Click="PaneButtonOnClick" />
 
                         <StackPanel Grid.Column="1" Classes="horizontal">
-                            <Button Content="{ip:MaterialDesign Search}"
+                            <Button Content="{ip:SymbolIcon Search}"
                                     Command="{Binding InannaCommands.NavigateToCommand}"
                                     CommandParameter="{x:Type dui:SearchToDoViewModel}"
                                     Click="PaneButtonOnClick" />
-                            <Button Content="{ip:MaterialDesign ArrowForward}"
+                            <Button Content="{ip:SymbolIcon ArrowForward}"
                                     Command="{Binding DioclesCommands.OpenCurrentToDoCommand}"
                                     Click="PaneButtonOnClick" />
                         </StackPanel>
@@ -94,7 +94,7 @@
                                 <Button Grid.Column="1"
                                         Command="{Binding $parent[ui:PaneView].ViewModel.CromwellCommands.LoginToClipboardCommand}"
                                         CommandParameter="{Binding}"
-                                        Content="{ip:MaterialDesign Login}" />
+                                        Content="{ip:SymbolIcon InPrivateAccount}" />
                             </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
@@ -115,7 +115,7 @@
                                 </Button>
 
                                 <Button Grid.Column="1"
-                                        Content="{ip:MaterialDesign Close}"
+                                        Content="{ip:SymbolIcon Dismiss}"
                                         Command="{Binding $parent[ui:PaneView].ViewModel.UnbookmarkToDoCommand}"
                                         CommandParameter="{Binding}" />
                             </Grid>

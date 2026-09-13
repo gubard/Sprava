@@ -37,24 +37,24 @@ public sealed class ErrorDialogFactory : IErrorDialogFactory
         );
     }
 
-    public DialogViewModel Create(Exception[] input)
+    public object Create(Exception[] input)
     {
-        return new(
+        return new DialogViewModel(
             _serviceProvider
                 .GetService<IAppResourceService>()
                 .GetResource<string>("Lang.Error")
                 .DispatchToDialogHeader(),
             _serviceProvider.GetService<IInannaViewModelFactory>().CreateException(input),
-            _serviceProvider.GetService<ISafeExecuteWrapper>(),
+            _serviceProvider.GetService<ViewModelServices>(),
             _serviceProvider.GetService<IDialogService>().OkButton
         );
     }
 
-    public DialogViewModel Create(ValidationError[] input)
+    public object Create(ValidationError[] input)
     {
         if (input.Any(x => x is UnauthorizedValidationError))
         {
-            return new(
+            return new DialogViewModel(
                 _serviceProvider
                     .GetService<IAppResourceService>()
                     .GetResource<string>("Lang.Error")
@@ -62,18 +62,18 @@ public sealed class ErrorDialogFactory : IErrorDialogFactory
                 _serviceProvider
                     .GetService<IInannaViewModelFactory>()
                     .CreateValidationErrors(input),
-                _serviceProvider.GetService<ISafeExecuteWrapper>(),
+                _serviceProvider.GetService<ViewModelServices>(),
                 _unauthorizedDialogButton.Value
             );
         }
 
-        return new(
+        return new DialogViewModel(
             _serviceProvider
                 .GetService<IAppResourceService>()
                 .GetResource<string>("Lang.Error")
                 .DispatchToDialogHeader(),
             _serviceProvider.GetService<IInannaViewModelFactory>().CreateValidationErrors(input),
-            _serviceProvider.GetService<ISafeExecuteWrapper>(),
+            _serviceProvider.GetService<ViewModelServices>(),
             _serviceProvider.GetService<IDialogService>().OkButton
         );
     }

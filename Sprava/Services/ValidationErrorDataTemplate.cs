@@ -21,35 +21,35 @@ public sealed class ValidationErrorDataTemplate : IDataTemplate
         return param switch
         {
             null => null,
-            PropertyZeroValidationError zero => new()
+            PropertyZeroValidationError error => new()
             {
                 Text = _stringFormater.Format(
                     _appResourceService.GetResource<string>("Lang.PropertyZeroValidationError"),
-                    _appResourceService.GetResource<string>($"Lang.{zero.PropertyName}")
+                    _appResourceService.GetResource<string>($"Lang.{error.PropertyName}")
                 ),
                 Classes = { "plain-text" },
             },
-            PropertyEmptyValidationError empty => new()
+            PropertyEmptyValidationError error => new()
             {
                 Text = _stringFormater.Format(
                     _appResourceService.GetResource<string>("Lang.PropertyEmptyValidationError"),
-                    _appResourceService.GetResource<string>($"Lang.{empty.PropertyName}")
+                    _appResourceService.GetResource<string>($"Lang.{error.PropertyName}")
                 ),
                 Classes = { "plain-text" },
             },
-            NotFoundValidationError userNotFound => new()
+            NotFoundValidationError error => new()
             {
                 Text = _stringFormater.Format(
                     _appResourceService.GetResource<string>("Lang.NotFound"),
-                    userNotFound.Identity
+                    error.Identity
                 ),
                 Classes = { "plain-text" },
             },
-            AlreadyExistsValidationError alreadyExists => new()
+            AlreadyExistsValidationError error => new()
             {
                 Text = _stringFormater.Format(
                     _appResourceService.GetResource<string>("Lang.AlreadyExists"),
-                    alreadyExists.Identity
+                    error.Identity
                 ),
                 Classes = { "plain-text" },
             },
@@ -58,45 +58,45 @@ public sealed class ValidationErrorDataTemplate : IDataTemplate
                 Text = _appResourceService.GetResource<string>("Lang.InvalidPassword"),
                 Classes = { "plain-text" },
             },
-            ExceptionsValidationError exceptions => new()
+            ExceptionsValidationError error => new()
             {
                 Text = string.Join(
                     Environment.NewLine,
-                    exceptions
+                    error
                         .Exceptions.Select(e => $"{e.Message}{Environment.NewLine}{e.StackTrace}")
                         .Distinct()
                 ),
                 Classes = { "plain-text" },
             },
-            PropertyInvalidValidationError propertyInvalid => new()
+            PropertyInvalidValidationError error => new()
             {
                 Text = _stringFormater.Format(
                     _appResourceService.GetResource<string>("Lang.InvalidValue"),
-                    propertyInvalid.PropertyName
+                    error.PropertyName
                 ),
                 Classes = { "plain-text" },
             },
-            PropertyMaxSizeValidationError propertyMaxSize => new()
+            PropertyMaxSizeValidationError error => new()
             {
                 Text = _stringFormater.Format(
                     _appResourceService.GetResource<string>("Lang.MaxSizeReached"),
-                    propertyMaxSize
+                    error
                 ),
                 Classes = { "plain-text" },
             },
-            PropertyMinSizeValidationError propertyMinSize => new()
+            PropertyMinSizeValidationError error => new()
             {
                 Text = _stringFormater.Format(
                     _appResourceService.GetResource<string>("Lang.MinSizeNotReached"),
-                    propertyMinSize
+                    error
                 ),
                 Classes = { "plain-text" },
             },
-            PropertyNotEqualValidationError propertyNotEqualValidationError => new()
+            PropertyEqualValidationError error => new()
             {
                 Text = _stringFormater.Format(
                     _appResourceService.GetResource<string>("Lang.NotEqualError"),
-                    propertyNotEqualValidationError
+                    error
                 ),
                 Classes = { "plain-text" },
             },
@@ -105,11 +105,11 @@ public sealed class ValidationErrorDataTemplate : IDataTemplate
                 Text = _appResourceService.GetResource<string>("Lang.Unauthorized"),
                 Classes = { "plain-text" },
             },
-            ConnectionValidationError e => new()
+            ConnectionValidationError error => new()
             {
                 Text = _stringFormater.Format(
                     _appResourceService.GetResource<string>("Lang.ConnectionValidationError"),
-                    e.Resurce
+                    error.Resurce
                 ),
                 Classes = { "plain-text" },
             },

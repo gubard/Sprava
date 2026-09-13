@@ -12,8 +12,8 @@ namespace Sprava.Ui;
 
 public sealed partial class DeveloperViewModel : ViewModelBase
 {
-    public DeveloperViewModel(LogsViewModel logs, ISafeExecuteWrapper safeExecuteWrapper)
-        : base(safeExecuteWrapper)
+    public DeveloperViewModel(LogsViewModel logs, ViewModelServices services)
+        : base(services)
     {
         Logs = logs;
     }

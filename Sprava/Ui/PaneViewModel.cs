@@ -27,12 +27,12 @@ public sealed partial class PaneViewModel : ViewModelBase
         IAuthenticationUiService authenticationUiService,
         IToDoUiService toDoUiService,
         InannaCommands inannaCommands,
-        ISafeExecuteWrapper safeExecuteWrapper,
+        ViewModelServices services,
         SpravaCommands spravaCommands,
         CromwellCommands cromwellCommands,
         DioclesCommands dioclesCommands
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         _dialogService = dialogService;
         _factory = factory;
@@ -97,21 +97,18 @@ public sealed partial class PaneViewModel : ViewModelBase
         await WrapCommandAsync(
             () =>
                 _dialogService.ShowMessageBoxAsync(
-                    new(
-                        _appResourceService
-                            .GetResource<string>("Lang.Settings")
-                            .DispatchToDialogHeader(),
+                    _appResourceService
+                        .GetResource<string>("Lang.Settings")
+                        .DispatchToDialogHeader(),
+                    setting,
+                    ct,
+                    new DialogButton(
+                        _appResourceService.GetResource<string>("Lang.Save"),
+                        SaveSettingsCommand,
                         setting,
-                        SafeExecuteWrapper,
-                        new DialogButton(
-                            _appResourceService.GetResource<string>("Lang.Save"),
-                            SaveSettingsCommand,
-                            setting,
-                            DialogButtonType.Primary
-                        ),
-                        _dialogService.CancelButton
+                        DialogButtonType.Primary
                     ),
-                    ct
+                    _dialogService.CancelButton
                 ),
             ct
         );

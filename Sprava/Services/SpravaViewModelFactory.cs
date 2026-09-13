@@ -37,7 +37,7 @@ public sealed class SpravaViewModelFactory : ISpravaViewModelFactory
             _serviceProvider.GetService<LangResource>(),
             _serviceProvider.GetService<IEnumerable<DownloadInstallItem>>(),
             _serviceProvider.GetService<InannaCommands>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 
@@ -46,8 +46,8 @@ public sealed class SpravaViewModelFactory : ISpravaViewModelFactory
         return new(
             _serviceProvider.GetService<INavigator>(),
             _serviceProvider.GetService<IAppResourceService>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>(),
-            _serviceProvider.GetService<SpravaCommands>()
+            _serviceProvider.GetService<ViewModelServices>(),
+            _serviceProvider.GetService<InannaCommands>()
         );
     }
 
@@ -64,7 +64,7 @@ public sealed class SpravaViewModelFactory : ISpravaViewModelFactory
             _serviceProvider.GetService<IAuthenticationUiService>(),
             _serviceProvider.GetService<IToDoUiService>(),
             _serviceProvider.GetService<InannaCommands>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>(),
+            _serviceProvider.GetService<ViewModelServices>(),
             _serviceProvider.GetService<SpravaCommands>(),
             _serviceProvider.GetService<CromwellCommands>(),
             _serviceProvider.GetService<DioclesCommands>()
@@ -80,7 +80,7 @@ public sealed class SpravaViewModelFactory : ISpravaViewModelFactory
             _serviceProvider.GetService<NavigationBarViewModel>(),
             _serviceProvider.GetService<INavigator>(),
             _serviceProvider.GetService<IProgressService>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>(),
+            _serviceProvider.GetService<ViewModelServices>(),
             _serviceProvider
         );
     }
@@ -89,7 +89,7 @@ public sealed class SpravaViewModelFactory : ISpravaViewModelFactory
     {
         return new(
             _serviceProvider.GetService<LogsViewModel>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 

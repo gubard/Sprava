@@ -25,9 +25,9 @@ public sealed partial class AppSettingViewModel : ViewModelBase, IInit
         LangResource langResource,
         IEnumerable<DownloadInstallItem> downloadInstallItems,
         InannaCommands inannaCommands,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         _application = application;
         _objectStorage = objectStorage;

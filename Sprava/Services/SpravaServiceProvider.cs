@@ -1,4 +1,5 @@
 ﻿using System.Collections.Frozen;
+using System.Data.Common;
 using System.IdentityModel.Tokens.Jwt;
 using System.Text.Json;
 using Avalonia;
@@ -35,6 +36,7 @@ using Neotoma.Contract.Services;
 using Neotoma.Db.Services;
 using Nestor.Db.Helpers;
 using Nestor.Db.LiteDb.Services;
+using Nestor.Db.Models;
 using Nestor.Db.Services;
 using Pheidippides.Services;
 using Pheidippides.Ui;
@@ -48,6 +50,7 @@ using Turtle.Contract.Helpers;
 using Turtle.Contract.Models;
 using Turtle.Contract.Services;
 using Turtle.Db.Services;
+using UltraLiteDB;
 using Weber.Services;
 using IServiceProvider = Gaia.Services.IServiceProvider;
 
@@ -131,16 +134,28 @@ namespace Sprava.Services;
 [Transient(typeof(RootCredentialsViewModel), Factory = nameof(GetRootCredentialsViewModel))]
 [Transient(typeof(AlarmsViewModel), Factory = nameof(GetAlarmsViewModel))]
 [Transient(typeof(FilesPanelViewModel), Factory = nameof(GetFilesPanelViewModel))]
+[Transient(typeof(IUltraLiteDatabaseFactory), Factory = nameof(GetUltraLiteDatabaseFactory))]
 public interface ISpravaServiceProvider : IServiceProvider
 {
-    public static IObjectStorage GetObjectStorage(IDatabaseFactory factory, ISerializer serializer)
+    public static IUltraLiteDatabaseFactory GetUltraLiteDatabaseFactory(
+        IStorageService storageService
+    )
+    {
+        return new FileUltraLiteDatabaseFactory(
+            new(Path.Combine(storageService.GetAppDirectory().FullName, "sprava.litedb"))
+        );
+    }
+    public static IObjectStorage GetObjectStorage(
+        IUltraLiteDatabaseFactory factory,
+        ISerializer serializer
+    )
     {
         return new LiteDbObjectStorage(factory, serializer);
     }
 
     public static AlarmLiteDbService GetAlarmDbService(
         AppState appState,
-        IDatabaseFactory factory,
+        IUltraLiteDatabaseFactory factory,
         IFactory<DbValues> dbValues
     )
     {
@@ -152,7 +167,7 @@ public interface ISpravaServiceProvider : IServiceProvider
     }
     public static FileStorageLiteDbService GetFileStorageDbService(
         AppState appState,
-        IDatabaseFactory factory,
+        IUltraLiteDatabaseFactory factory,
         IFactory<DbValues> dbValues
     )
     {
@@ -165,7 +180,7 @@ public interface ISpravaServiceProvider : IServiceProvider
 
     public static FileSystemLiteDbService GetFileSystemDbService(
         AppState appState,
-        IDatabaseFactory factory,
+        IUltraLiteDatabaseFactory factory,
         IFactory<DbValues> dbValues
     )
     {
@@ -177,7 +192,7 @@ public interface ISpravaServiceProvider : IServiceProvider
     }
     public static CredentialLiteDbService GetCredentialDbService(
         AppState appState,
-        IDatabaseFactory factory,
+        IUltraLiteDatabaseFactory factory,
         IFactory<DbValues> dbValues
     )
     {
@@ -190,7 +205,7 @@ public interface ISpravaServiceProvider : IServiceProvider
     public static ToDoLiteDbService GetToDoDbService(
         AppState appState,
         ToDoParametersFillerService parametersFillerService,
-        IDatabaseFactory factory,
+        IUltraLiteDatabaseFactory factory,
         IToDoValidator validator,
         IFactory<DbValues> dbValuesFactory
     )
@@ -673,7 +688,7 @@ public interface ISpravaServiceProvider : IServiceProvider
 
     public static IMigrator GetMigrator()
     {
-        var migration = new Dictionary<int, string>();
+        var migration = new Dictionary<int, SqlQuery>();
 
         foreach (var (key, value) in SqliteMigration.Migrations)
         {

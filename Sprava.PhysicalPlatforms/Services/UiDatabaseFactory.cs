@@ -3,10 +3,12 @@ using Gaia.Helpers;
 using Gaia.Services;
 using Inanna.Models;
 using Nestor.Db.LiteDb.Services;
+using Nestor.Db.Services;
+using UltraLiteDB;
 
 namespace Sprava.PhysicalPlatforms.Services;
 
-public sealed class UiDatabaseFactory : IDatabaseFactory
+public sealed class UiDatabaseFactory : IDatabaseFactory<UltraLiteDatabase>
 {
     public UiDatabaseFactory(AppState appState, IStorageService storageService)
     {
@@ -15,7 +17,9 @@ public sealed class UiDatabaseFactory : IDatabaseFactory
         _cache = new();
     }
 
-    public ConfiguredValueTaskAwaitable<IDatabase> CreateAsync(CancellationToken ct)
+    public ConfiguredValueTaskAwaitable<IDatabase<UltraLiteDatabase>> CreateAsync(
+        CancellationToken ct
+    )
     {
         var dbFile = CreateDbFile();
         InitDbContext(dbFile);
@@ -25,7 +29,7 @@ public sealed class UiDatabaseFactory : IDatabaseFactory
 
     private readonly AppState _appState;
     private readonly IStorageService _storageService;
-    private readonly Dictionary<string, IDatabase> _cache;
+    private readonly Dictionary<string, IDatabase<UltraLiteDatabase>> _cache;
 
     private FileInfo CreateDbFile()
     {

@@ -2,10 +2,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:c="clr-namespace:Inanna.Controls;assembly=Inanna"
              xmlns:ui="clr-namespace:Sprava.Ui"
              xmlns:m="clr-namespace:Inanna.Models;assembly=Inanna"
-             xmlns:s="clr-namespace:Inanna.Services;assembly=Inanna"
+             xmlns:h="clr-namespace:Inanna.Helpers;assembly=Inanna"
+             xmlns:s="clr-namespace:Inanna.Converters;assembly=Inanna"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Sprava.Ui.AppSettingView"
              x:DataType="ui:AppSettingViewModel">
@@ -14,11 +14,11 @@
         <TextBlock Classes="field" Text="{DynamicResource Lang.GeneralKey}" />
         <TextBox Text="{Binding GeneralKey}" />
         <TextBlock Classes="field" Text="{DynamicResource Lang.Theme}" />
-        <c:EnumSelectorControl SelectedEnum="{Binding Theme}" />
+        <ListBox Classes="horizontal-wrap" SelectedItem="{Binding Theme}" ItemsSource="{h:EnumValues {x:Type m:ThemeVariantType}}" />
         <TextBlock Classes="field" Text="{DynamicResource Lang.Lang}" />
-        <c:EnumSelectorControl SelectedEnum="{Binding Lang}" />
+        <ListBox Classes="horizontal-wrap" SelectedItem="{Binding Lang}" ItemsSource="{h:EnumValues {x:Type m:Lang}}" />
         <TextBlock Classes="field" Text="{DynamicResource Lang.Services}" />
-
+        
         <DataGrid Classes="m-5 align-left" ItemsSource="{Binding AppState.ServiceStates}">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="{DynamicResource Lang.Service}"

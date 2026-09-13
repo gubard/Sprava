@@ -4,8 +4,8 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:c="clr-namespace:Inanna.Controls;assembly=Inanna"
              xmlns:ui="clr-namespace:Sprava.Ui"
-             xmlns:s="clr-namespace:Inanna.Services;assembly=Inanna"
              xmlns:h="clr-namespace:Inanna.Helpers;assembly=Inanna"
+             xmlns:s="clr-namespace:Inanna.Converters;assembly=Inanna"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Sprava.Ui.MainView"
              x:DataType="ui:MainViewModel">

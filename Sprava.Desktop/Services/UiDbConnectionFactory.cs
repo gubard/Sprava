@@ -50,8 +50,9 @@ public sealed class UiDbConnectionFactory : IDbConnectionFactory
             return;
         }
 
-        var factory = new SqliteDbConnectionFactory(file);
-        _migrator.Migrate(factory);
-        _factories.Add(file, factory);
+        var c = new FileSqliteDbConnectionFactory(file);
+        var factory = new AdoDatabase(c);
+        _migrator.MigrateAsync(factory, CancellationToken.None);
+        _factories.Add(file, c);
     }
 }
