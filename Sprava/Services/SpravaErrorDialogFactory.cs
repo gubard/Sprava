@@ -8,9 +8,9 @@ using Melnikov.Ui;
 
 namespace Sprava.Services;
 
-public sealed class ErrorDialogFactory : IErrorDialogFactory
+public sealed class SpravaErrorDialogFactory : IErrorDialogFactory
 {
-    public ErrorDialogFactory(Gaia.Services.IServiceProvider serviceProvider)
+    public SpravaErrorDialogFactory(Gaia.Services.IServiceProvider serviceProvider)
     {
         _serviceProvider = serviceProvider;
 

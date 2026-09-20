@@ -1,4 +1,6 @@
 ﻿using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Threading;
 using Cromwell.Services;
 using Diocles.Services;
 using Gaia.Services;
@@ -45,9 +47,17 @@ public sealed class SpravaViewModelFactory : ISpravaViewModelFactory
     {
         return new(
             _serviceProvider.GetService<INavigator>(),
-            _serviceProvider.GetService<IAppResourceService>(),
             _serviceProvider.GetService<ViewModelServices>(),
-            _serviceProvider.GetService<InannaCommands>()
+            _serviceProvider.GetService<InannaCommands>(),
+            Dispatcher.UIThread.Invoke(() =>
+                new TextBlock
+                {
+                    Text = _serviceProvider
+                        .GetService<IAppResourceService>()
+                        .GetResource<string>("Lang.AppName"),
+                    Classes = { "h3", "align-left-center" },
+                }
+            )
         );
     }
 

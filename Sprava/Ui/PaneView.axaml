@@ -24,7 +24,7 @@
                         <Button Grid.Column="1"
                                 Classes="mini p-5"
                                 Content="{ip:SymbolIcon Dismiss}"
-                                Command="{Binding $parent[ui:PaneView].ViewModel.SpravaCommands.HidePaneCommand}" />
+                                Command="{Binding $parent[ui:PaneView].ViewModel.InannaCommands.HidePaneCommand}" />
                     </Grid>
                 </c:GroupBoxControl.Header>
 

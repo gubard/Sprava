@@ -89,7 +89,7 @@ namespace Sprava.Services;
 [Transient(typeof(IAuthenticationService), Factory = nameof(GetAuthenticationService))]
 [Singleton(typeof(LangResource), Factory = nameof(GetLangResource))]
 [Singleton(typeof(IProgressService), typeof(ProgressService))]
-[Singleton(typeof(IErrorDialogFactory), typeof(ErrorDialogFactory))]
+[Singleton(typeof(IErrorDialogFactory), typeof(SpravaErrorDialogFactory))]
 [Singleton(typeof(ILogger), Factory = nameof(GetLogger))]
 [Singleton(typeof(ILogger<>), Factory = nameof(GetLoggerT))]
 [Singleton(typeof(IEnumerable<DownloadInstallItem>), Factory = nameof(GetDownloadInstallItems))]
