@@ -4,12 +4,13 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Nestor.Db.LiteDb.Services;
+using Nestor.Db.Services;
 using Sprava.Browser.Helpers;
 using UltraLiteDB;
 
 namespace Sprava.Browser.Services;
 
-public sealed class BrowserDatabase : IDatabase
+public sealed class BrowserDatabase : IDatabase<UltraLiteDatabase>
 {
     public BrowserDatabase(UltraLiteDatabase database, string fileName, MemoryStream stream)
     {
@@ -19,19 +20,19 @@ public sealed class BrowserDatabase : IDatabase
     }
 
     public ConfiguredValueTaskAwaitable ExecuteAsync(
-        Action<UltraLiteDatabase> action,
+        Func<UltraLiteDatabase, ConfiguredValueTaskAwaitable> func,
         CancellationToken ct
     )
     {
-        return ExecuteCore(action, ct).ConfigureAwait(false);
+        return ExecuteCore(func, ct).ConfigureAwait(false);
     }
 
     public ConfiguredValueTaskAwaitable<T> ExecuteAsync<T>(
-        Func<UltraLiteDatabase, T> action,
+        Func<UltraLiteDatabase, ConfiguredValueTaskAwaitable<T>> func,
         CancellationToken ct
     )
     {
-        return ExecuteCore(action, ct).ConfigureAwait(false);
+        return ExecuteCore(func, ct).ConfigureAwait(false);
     }
 
     private readonly UltraLiteDatabase _database;
@@ -39,13 +40,16 @@ public sealed class BrowserDatabase : IDatabase
     private readonly string _fileName;
     private readonly MemoryStream _stream;
 
-    private async ValueTask ExecuteCore(Action<UltraLiteDatabase> action, CancellationToken ct)
+    private async ValueTask ExecuteCore(
+        Func<UltraLiteDatabase, ConfiguredValueTaskAwaitable> func,
+        CancellationToken ct
+    )
     {
         await _asyncSemaphore.WaitAsync(ct);
 
         try
         {
-            action(_database);
+            await func.Invoke(_database);
             await SaveDatabaseAsync();
         }
         finally
@@ -55,7 +59,7 @@ public sealed class BrowserDatabase : IDatabase
     }
 
     private async ValueTask<T> ExecuteCore<T>(
-        Func<UltraLiteDatabase, T> action,
+        Func<UltraLiteDatabase, ConfiguredValueTaskAwaitable<T>> func,
         CancellationToken ct
     )
     {
@@ -63,8 +67,9 @@ public sealed class BrowserDatabase : IDatabase
 
         try
         {
-            var result = action(_database);
+            var result = await func.Invoke(_database);
             await SaveDatabaseAsync();
+
             return result;
         }
         finally
