@@ -7,7 +7,9 @@ using Nestor.Db.LiteDb.Services;
 using Nestor.Db.Services;
 using Pheidippides.Services;
 using Sprava.Services;
+using UltraLiteDB;
 using IServiceProvider = Gaia.Services.IServiceProvider;
+using JsonSerializer = Gaia.Services.JsonSerializer;
 
 namespace Sprava.Browser.Services;
 
@@ -17,7 +19,7 @@ namespace Sprava.Browser.Services;
 [Singleton(typeof(IOpenerLink), typeof(BrowserOpenerLink))]
 [Singleton(typeof(IAlarmScheduler), typeof(DefaultAlarmScheduler))]
 [Singleton(typeof(ISoundPlayer), typeof(SoundPlayer))]
-[Singleton(typeof(IDatabaseFactory), typeof(BrowserDatabaseFactory))]
+[Singleton(typeof(IDatabaseFactory<UltraLiteDatabase>), typeof(BrowserDatabaseFactory))]
 [Transient(typeof(ISerializer), Factory = nameof(GetSerializer))]
 public sealed partial class BrowserSpravaServiceProvider : IServiceProvider
 {

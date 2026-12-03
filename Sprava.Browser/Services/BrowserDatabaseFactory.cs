@@ -8,10 +8,11 @@ using Inanna.Models;
 using Nestor.Db.LiteDb.Services;
 using Nestor.Db.Services;
 using Sprava.Browser.Helpers;
+using UltraLiteDB;
 
 namespace Sprava.Browser.Services;
 
-public sealed class BrowserDatabaseFactory : IDatabaseFactory
+public sealed class BrowserDatabaseFactory : IDatabaseFactory<UltraLiteDatabase>
 {
     public BrowserDatabaseFactory(AppState appState)
     {
@@ -19,15 +20,17 @@ public sealed class BrowserDatabaseFactory : IDatabaseFactory
         _cache = new();
     }
 
-    public ConfiguredValueTaskAwaitable<IDatabase> CreateAsync(CancellationToken ct)
+    public ConfiguredValueTaskAwaitable<IDatabase<UltraLiteDatabase>> CreateAsync(
+        CancellationToken ct
+    )
     {
         return CreateCore(ct).ConfigureAwait(false);
     }
 
     private readonly AppState _appState;
-    private readonly ConcurrentDictionary<string, IDatabase> _cache;
+    private readonly ConcurrentDictionary<string, IDatabase<UltraLiteDatabase>> _cache;
 
-    public async ValueTask<IDatabase> CreateCore(CancellationToken ct)
+    public async ValueTask<IDatabase<UltraLiteDatabase>> CreateCore(CancellationToken ct)
     {
         var fileName = CreateDbFileName();
         await InitDbContextAsync(fileName, ct);
