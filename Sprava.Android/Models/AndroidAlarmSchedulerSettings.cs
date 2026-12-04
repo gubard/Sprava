@@ -2,7 +2,7 @@
 
 namespace Sprava.Android.Models;
 
-public sealed class AndroidAlarmSchedulerSettings
+public sealed record AndroidAlarmSchedulerSettings
     : ObjectStorageValue<AndroidAlarmSchedulerSettings>
 {
     public int[] RequestCodes { get; set; } = [];
