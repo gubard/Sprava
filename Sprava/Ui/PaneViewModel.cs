@@ -69,22 +69,24 @@ public sealed partial class PaneViewModel : ViewModelBase
     {
         await WrapCommandAsync(
             () =>
-                _toDoUiService.PostAsync(
-                    Guid.NewGuid(),
-                    new()
-                    {
-                        Edits =
-                        [
-                            new()
-                            {
-                                Ids = [item.Id],
-                                IsBookmark = false,
-                                IsEditIsBookmark = true,
-                            },
-                        ],
-                    },
-                    ct
-                ),
+                _toDoUiService
+                    .PostAsync(
+                        Guid.NewGuid(),
+                        new()
+                        {
+                            Edits =
+                            [
+                                new()
+                                {
+                                    Ids = [item.Id],
+                                    IsBookmark = false,
+                                    IsEditIsBookmark = true,
+                                },
+                            ],
+                        },
+                        ct
+                    )
+                    .ToResultAsync(),
             ct
         );
     }

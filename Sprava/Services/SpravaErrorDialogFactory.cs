@@ -50,9 +50,9 @@ public sealed class SpravaErrorDialogFactory : IErrorDialogFactory
         );
     }
 
-    public object Create(ValidationError[] input)
+    public object Create(ValidationError input)
     {
-        if (input.Any(x => x is UnauthorizedValidationError))
+        if (input is UnauthorizedValidationError)
         {
             return new DialogViewModel(
                 _serviceProvider

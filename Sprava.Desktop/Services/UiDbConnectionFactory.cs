@@ -1,6 +1,7 @@
 using System.Data.Common;
 using Gaia.Services;
 using Inanna.Models;
+using Microsoft.Extensions.Logging;
 using Nestor.Db.Services;
 using Nestor.Db.Sqlite.Services;
 
@@ -11,12 +12,14 @@ public sealed class UiDbConnectionFactory : IDbConnectionFactory
     public UiDbConnectionFactory(
         AppState appState,
         IMigrator migrator,
-        IStorageService storageService
+        IStorageService storageService,
+        ILogger logger
     )
     {
         _appState = appState;
         _migrator = migrator;
         _storageService = storageService;
+        _logger = logger;
         _factories = new();
     }
 
@@ -32,6 +35,7 @@ public sealed class UiDbConnectionFactory : IDbConnectionFactory
     private readonly IMigrator _migrator;
     private readonly IStorageService _storageService;
     private readonly Dictionary<FileInfo, IDbConnectionFactory> _factories;
+    private readonly ILogger _logger;
 
     private FileInfo CreateDbFile()
     {
@@ -51,7 +55,7 @@ public sealed class UiDbConnectionFactory : IDbConnectionFactory
         }
 
         var c = new FileSqliteDbConnectionFactory(file);
-        var factory = new AdoDatabase(c);
+        var factory = new AdoDatabase(c, _logger);
         _migrator.MigrateAsync(factory, CancellationToken.None);
         _factories.Add(file, c);
     }
