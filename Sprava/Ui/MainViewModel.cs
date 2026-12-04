@@ -39,10 +39,10 @@ public sealed partial class MainViewModel : ViewModelBase
     public bool IsStatusBarVisible => _navigator.CurrentView is not INonStatusBar;
 
     [ObservableProperty]
-    private bool _isShowPane;
+    public partial bool IsShowPane { get; set; }
 
     [ObservableProperty]
-    private double _mobileBottomRectangleHeight;
+    public partial double MobileBottomRectangleHeight { get; set; }
 
     private readonly INavigator _navigator;
 }

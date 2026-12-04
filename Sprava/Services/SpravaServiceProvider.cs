@@ -34,7 +34,6 @@ using Neotoma.Contract.Models;
 using Neotoma.Contract.Services;
 using Neotoma.Db.Services;
 using Nestor.Db.Helpers;
-using Nestor.Db.LiteDb.Services;
 using Nestor.Db.Models;
 using Nestor.Db.Services;
 using Nestor.Db.Sqlite.Services;
@@ -64,6 +63,8 @@ namespace Sprava.Services;
 [Import(typeof(IPheidippidesServiceProvider))]
 [Import(typeof(IInannaServiceProvider))]
 //  Services
+[Transient(typeof(ErrorDialogFactory))]
+[Transient(typeof(IPaneService), typeof(PaneService))]
 [Transient(typeof(ILoggerFactory), typeof(LoggerFactory))]
 [Transient(typeof(IFileAdoDatabaseFactory), typeof(SqliteFileAdoDatabaseFactory))]
 [Transient(typeof(IAdoDatabaseFactory), Factory = nameof(GetAdoDatabaseFactory))]
@@ -91,7 +92,7 @@ namespace Sprava.Services;
 [Transient(typeof(IAuthenticationService), Factory = nameof(GetAuthenticationService))]
 [Singleton(typeof(LangResource), Factory = nameof(GetLangResource))]
 [Singleton(typeof(IProgressService), typeof(ProgressService))]
-[Singleton(typeof(IErrorDialogFactory), typeof(SpravaErrorDialogFactory))]
+[Singleton(typeof(IErrorDialogFactory), typeof(ErrorDialogFactory))]
 [Singleton(typeof(ILogger), Factory = nameof(GetLogger))]
 [Singleton(typeof(ILogger<>), Factory = nameof(GetLoggerT))]
 [Singleton(typeof(IEnumerable<DownloadInstallItem>), Factory = nameof(GetDownloadInstallItems))]
@@ -136,7 +137,6 @@ namespace Sprava.Services;
 [Transient(typeof(RootCredentialsViewModel), Factory = nameof(GetRootCredentialsViewModel))]
 [Transient(typeof(AlarmsViewModel), Factory = nameof(GetAlarmsViewModel))]
 [Transient(typeof(FilesPanelViewModel), Factory = nameof(GetFilesPanelViewModel))]
-[Transient(typeof(IUltraLiteDatabaseFactory), Factory = nameof(GetUltraLiteDatabaseFactory))]
 public interface ISpravaServiceProvider : IServiceProvider
 {
     public static IAdoDatabaseFactory GetAdoDatabaseFactory(
@@ -155,21 +155,12 @@ public interface ISpravaServiceProvider : IServiceProvider
         );
     }
 
-    public static IUltraLiteDatabaseFactory GetUltraLiteDatabaseFactory(
-        IStorageService storageService
-    )
-    {
-        return new FileUltraLiteDatabaseFactory(
-            new(Path.Combine(storageService.GetAppDirectory().FullName, "sprava.litedb"))
-        );
-    }
-
     public static IObjectStorage GetObjectStorage(
-        IUltraLiteDatabaseFactory factory,
+        IAdoDatabaseFactory databaseFactory,
         ISerializer serializer
     )
     {
-        return new LiteDbObjectStorage(factory, serializer);
+        return new AdoObjectStorage(databaseFactory, serializer);
     }
 
     public static AlarmAdoDbService GetAlarmDbService(

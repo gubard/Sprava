@@ -113,7 +113,7 @@ public sealed class ValidationErrorDataTemplate : IDataTemplate
                 ),
                 Classes = { "plain-text" },
             },
-            _ => new TextBox
+            _ => new SelectableTextBlock()
             {
                 Text = $"Not found \"{param.GetType()}\"",
                 Classes = { "plain-text" },
