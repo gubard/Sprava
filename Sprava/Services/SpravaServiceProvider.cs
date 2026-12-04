@@ -1,5 +1,4 @@
 ﻿using System.Collections.Frozen;
-using System.Data.Common;
 using System.IdentityModel.Tokens.Jwt;
 using System.Text.Json;
 using Avalonia;
@@ -38,6 +37,7 @@ using Nestor.Db.Helpers;
 using Nestor.Db.LiteDb.Services;
 using Nestor.Db.Models;
 using Nestor.Db.Services;
+using Nestor.Db.Sqlite.Services;
 using Pheidippides.Services;
 using Pheidippides.Ui;
 using Rooster.Contract.Helpers;
@@ -50,7 +50,6 @@ using Turtle.Contract.Helpers;
 using Turtle.Contract.Models;
 using Turtle.Contract.Services;
 using Turtle.Db.Services;
-using UltraLiteDB;
 using Weber.Services;
 using IServiceProvider = Gaia.Services.IServiceProvider;
 
@@ -65,6 +64,8 @@ namespace Sprava.Services;
 [Import(typeof(IPheidippidesServiceProvider))]
 [Import(typeof(IInannaServiceProvider))]
 //  Services
+[Transient(typeof(IFileAdoDatabaseFactory), typeof(SqliteFileAdoDatabaseFactory))]
+[Transient(typeof(IAdoDatabaseFactory), Factory = nameof(GetAdoDatabaseFactory))]
 [Transient(typeof(ISpravaViewModelFactory), typeof(SpravaViewModelFactory))]
 [Transient(typeof(IAuthenticationValidator), typeof(AuthenticationValidator))]
 [Transient(typeof(JwtSecurityTokenHandler))]
@@ -137,6 +138,22 @@ namespace Sprava.Services;
 [Transient(typeof(IUltraLiteDatabaseFactory), Factory = nameof(GetUltraLiteDatabaseFactory))]
 public interface ISpravaServiceProvider : IServiceProvider
 {
+    public static IAdoDatabaseFactory GetAdoDatabaseFactory(
+        AppState appState,
+        IStorageService storageService,
+        IMigrator migrator,
+        IFileAdoDatabaseFactory fileAdoDatabaseFactory
+    )
+    {
+        return new UiDatabaseFactory(
+            appState,
+            storageService,
+            migrator,
+            "sprava.sqlite",
+            fileAdoDatabaseFactory
+        );
+    }
+
     public static IUltraLiteDatabaseFactory GetUltraLiteDatabaseFactory(
         IStorageService storageService
     )
@@ -145,6 +162,7 @@ public interface ISpravaServiceProvider : IServiceProvider
             new(Path.Combine(storageService.GetAppDirectory().FullName, "sprava.litedb"))
         );
     }
+
     public static IObjectStorage GetObjectStorage(
         IUltraLiteDatabaseFactory factory,
         ISerializer serializer
@@ -153,70 +171,42 @@ public interface ISpravaServiceProvider : IServiceProvider
         return new LiteDbObjectStorage(factory, serializer);
     }
 
-    public static AlarmLiteDbService GetAlarmDbService(
-        AppState appState,
-        IUltraLiteDatabaseFactory factory,
-        IFactory<DbValues> dbValues
-    )
+    public static AlarmAdoDbService GetAlarmDbService(IAdoDatabaseFactory factory, ILogger logger)
     {
-        return new(
-            factory,
-            dbValues,
-            new DbServiceOptionsUiFactory(appState, nameof(AlarmUiService))
-        );
-    }
-    public static FileStorageLiteDbService GetFileStorageDbService(
-        AppState appState,
-        IUltraLiteDatabaseFactory factory,
-        IFactory<DbValues> dbValues
-    )
-    {
-        return new(
-            factory,
-            dbValues,
-            new DbServiceOptionsUiFactory(appState, nameof(FileStorageUiService))
-        );
+        return new(factory, logger);
     }
 
-    public static FileSystemLiteDbService GetFileSystemDbService(
-        AppState appState,
-        IUltraLiteDatabaseFactory factory,
-        IFactory<DbValues> dbValues
+    public static FileStorageAdoDbService GetFileStorageDbService(
+        IAdoDatabaseFactory factory,
+        ILogger logger
     )
     {
-        return new(
-            factory,
-            dbValues,
-            new DbServiceOptionsUiFactory(appState, nameof(FileSystemUiService))
-        );
+        return new(factory, logger);
     }
-    public static CredentialLiteDbService GetCredentialDbService(
-        AppState appState,
-        IUltraLiteDatabaseFactory factory,
-        IFactory<DbValues> dbValues
+
+    public static FileSystemAdoDbService GetFileSystemDbService(
+        ILogger logger,
+        IAdoDatabaseFactory factory
     )
     {
-        return new(
-            factory,
-            dbValues,
-            new DbServiceOptionsUiFactory(appState, nameof(CredentialUiService))
-        );
+        return new(factory, logger);
     }
-    public static ToDoLiteDbService GetToDoDbService(
-        AppState appState,
-        ToDoParametersFillerService parametersFillerService,
-        IUltraLiteDatabaseFactory factory,
-        IToDoValidator validator,
-        IFactory<DbValues> dbValuesFactory
+    public static CredentialAdoDbService GetCredentialDbService(
+        ILogger logger,
+        IAdoDatabaseFactory factory
     )
     {
-        return new(
-            factory,
-            dbValuesFactory,
-            parametersFillerService,
-            validator,
-            new DbServiceOptionsUiFactory(appState, nameof(ToDoUiService))
-        );
+        return new(factory, logger);
+    }
+    public static ToDoLiteAdoDbService GetToDoDbService(
+        IAdoDatabaseFactory factory,
+        IFactory<DbValues> dbValuesFactory,
+        ToDoParametersFillerService toDoParametersFillerService,
+        IToDoValidator toDoValidator,
+        ILogger logger
+    )
+    {
+        return new(factory, dbValuesFactory, toDoParametersFillerService, toDoValidator, logger);
     }
 
     public static FilesPanelViewModel GetFilesPanelViewModel(ICaiViewModelFactory factory)
