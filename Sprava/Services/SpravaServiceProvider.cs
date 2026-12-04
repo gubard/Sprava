@@ -64,6 +64,7 @@ namespace Sprava.Services;
 [Import(typeof(IPheidippidesServiceProvider))]
 [Import(typeof(IInannaServiceProvider))]
 //  Services
+[Transient(typeof(ILoggerFactory), typeof(LoggerFactory))]
 [Transient(typeof(IFileAdoDatabaseFactory), typeof(SqliteFileAdoDatabaseFactory))]
 [Transient(typeof(IAdoDatabaseFactory), Factory = nameof(GetAdoDatabaseFactory))]
 [Transient(typeof(ISpravaViewModelFactory), typeof(SpravaViewModelFactory))]
@@ -171,28 +172,31 @@ public interface ISpravaServiceProvider : IServiceProvider
         return new LiteDbObjectStorage(factory, serializer);
     }
 
-    public static AlarmAdoDbService GetAlarmDbService(IAdoDatabaseFactory factory, ILogger logger)
+    public static AlarmAdoDbService GetAlarmDbService(
+        IAdoDatabaseFactory factory,
+        ILoggerFactory logger
+    )
     {
         return new(factory, logger);
     }
 
     public static FileStorageAdoDbService GetFileStorageDbService(
         IAdoDatabaseFactory factory,
-        ILogger logger
+        ILoggerFactory logger
     )
     {
         return new(factory, logger);
     }
 
     public static FileSystemAdoDbService GetFileSystemDbService(
-        ILogger logger,
+        ILoggerFactory logger,
         IAdoDatabaseFactory factory
     )
     {
         return new(factory, logger);
     }
     public static CredentialAdoDbService GetCredentialDbService(
-        ILogger logger,
+        ILoggerFactory logger,
         IAdoDatabaseFactory factory
     )
     {
@@ -203,7 +207,7 @@ public interface ISpravaServiceProvider : IServiceProvider
         IFactory<DbValues> dbValuesFactory,
         ToDoParametersFillerService toDoParametersFillerService,
         IToDoValidator toDoValidator,
-        ILogger logger
+        ILoggerFactory logger
     )
     {
         return new(factory, dbValuesFactory, toDoParametersFillerService, toDoValidator, logger);

@@ -13,7 +13,7 @@ public sealed class UiDbConnectionFactory : IDbConnectionFactory
         AppState appState,
         IMigrator migrator,
         IStorageService storageService,
-        ILogger logger
+        ILoggerFactory logger
     )
     {
         _appState = appState;
@@ -35,7 +35,7 @@ public sealed class UiDbConnectionFactory : IDbConnectionFactory
     private readonly IMigrator _migrator;
     private readonly IStorageService _storageService;
     private readonly Dictionary<FileInfo, IDbConnectionFactory> _factories;
-    private readonly ILogger _logger;
+    private readonly ILoggerFactory _logger;
 
     private FileInfo CreateDbFile()
     {

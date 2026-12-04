@@ -38,7 +38,6 @@
 
     <Application.Styles>
         <Fluent2Theme />
-        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
         <StyleInclude Source="avares://LiveMarkdown.Avalonia/Styles.axaml" />
         <StyleInclude Source="avares://Inanna/Styles/Theme.axaml" />
         <StyleInclude Source="avares://Cromwell/Styles/Theme.axaml" />
