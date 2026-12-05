@@ -113,6 +113,14 @@ public sealed class ValidationErrorDataTemplate : IDataTemplate
                 ),
                 Classes = { "plain-text" },
             },
+            HttpStatusCodeValidationError error => new()
+            {
+                Text = _stringFormater.Format(
+                    _appResourceService.GetResource<string>("Lang.HttpStatusCodeValidationError"),
+                    error
+                ),
+                Classes = { "plain-text" },
+            },
             _ => new SelectableTextBlock()
             {
                 Text = $"Not found \"{param.GetType()}\"",
