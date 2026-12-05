@@ -421,13 +421,13 @@ CREATE TABLE IF NOT EXISTS Idempotents (
     {
         public DbConnection Create()
         {
-            return new SqliteConnection(
-                new SqliteConnectionStringBuilder
-                {
-                    DataSource = file.FullName,
-                    Pooling = false,
-                }.ConnectionString
-            );
+            var builder = new SqliteConnectionStringBuilder
+            {
+                DataSource = file.FullName,
+                Pooling = false,
+            };
+
+            return new SqliteConnection(builder.ConnectionString);
         }
     }
 }

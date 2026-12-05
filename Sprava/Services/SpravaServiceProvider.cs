@@ -150,7 +150,7 @@ public interface ISpravaServiceProvider : IServiceProvider
             appState,
             storageService,
             migrator,
-            "sprava.sqlite",
+            "sprava",
             fileAdoDatabaseFactory
         );
     }
