@@ -673,7 +673,7 @@ public interface ISpravaServiceProvider : IServiceProvider
 
     public static IMigrator GetMigrator()
     {
-        var migration = new Dictionary<int, SqlQuery>();
+        var migration = new Dictionary<string, SqlQuery>();
 
         foreach (var (key, value) in SqliteMigration.Migrations)
         {
