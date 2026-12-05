@@ -41,10 +41,10 @@ public sealed class UiDbConnectionFactory : IDbConnectionFactory
     {
         if (_appState.User is null)
         {
-            return new($"{_storageService.GetAppDirectory()}/sprava.db");
+            return new($"{_storageService.GetAppDirectory()}/sprava.sqlite");
         }
 
-        return new($"{_storageService.GetAppDirectory()}/{_appState.User.Id}.db");
+        return new($"{_storageService.GetAppDirectory()}/{_appState.User.Id}.sqlite");
     }
 
     private void InitDbContext(FileInfo file)
