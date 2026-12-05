@@ -243,4 +243,5 @@
     <s:String x:Key="Lang.SwitchToOnline">Switch to online</s:String>
     <s:String x:Key="Lang.Online">Online</s:String>
     <s:String x:Key="Lang.NotEqualError">"{PropertyName}" not equal "{SecondPropertyName}"</s:String>
+    <s:String x:Key="Lang.HttpStatusCodeValidationError">Request error "{Uri}". Status: "{StatusCode}". Response: "{Content}"</s:String>
 </ResourceDictionary>
