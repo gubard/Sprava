@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
+using Avalonia.Media;
 using Gaia.Helpers;
 using Gaia.Models;
 using Gaia.Services;
@@ -27,7 +28,7 @@ public sealed class ValidationErrorDataTemplate : IDataTemplate
                     _appResourceService.GetResource<string>("Lang.PropertyZeroValidationError"),
                     _appResourceService.GetResource<string>($"Lang.{error.PropertyName}")
                 ),
-                Classes = { "plain-text" },
+                Classes = { "text-wrap" },
             },
             PropertyEmptyValidationError error => new()
             {
@@ -35,7 +36,7 @@ public sealed class ValidationErrorDataTemplate : IDataTemplate
                     _appResourceService.GetResource<string>("Lang.PropertyEmptyValidationError"),
                     _appResourceService.GetResource<string>($"Lang.{error.PropertyName}")
                 ),
-                Classes = { "plain-text" },
+                Classes = { "text-wrap" },
             },
             NotFoundValidationError error => new()
             {
@@ -43,7 +44,7 @@ public sealed class ValidationErrorDataTemplate : IDataTemplate
                     _appResourceService.GetResource<string>("Lang.NotFound"),
                     error.Identity
                 ),
-                Classes = { "plain-text" },
+                Classes = { "text-wrap" },
             },
             AlreadyExistsValidationError error => new()
             {
@@ -51,12 +52,12 @@ public sealed class ValidationErrorDataTemplate : IDataTemplate
                     _appResourceService.GetResource<string>("Lang.AlreadyExists"),
                     error.Identity
                 ),
-                Classes = { "plain-text" },
+                Classes = { "text-wrap" },
             },
             InvalidPasswordValidationError => new()
             {
                 Text = _appResourceService.GetResource<string>("Lang.InvalidPassword"),
-                Classes = { "plain-text" },
+                Classes = { "text-wrap" },
             },
             ExceptionsValidationError error => new()
             {
@@ -66,7 +67,7 @@ public sealed class ValidationErrorDataTemplate : IDataTemplate
                         .Exceptions.Select(e => $"{e.Message}{Environment.NewLine}{e.StackTrace}")
                         .Distinct()
                 ),
-                Classes = { "plain-text" },
+                Classes = { "text-wrap" },
             },
             PropertyInvalidValidationError error => new()
             {
@@ -74,7 +75,7 @@ public sealed class ValidationErrorDataTemplate : IDataTemplate
                     _appResourceService.GetResource<string>("Lang.InvalidValue"),
                     error.PropertyName
                 ),
-                Classes = { "plain-text" },
+                Classes = { "text-wrap" },
             },
             PropertyMaxSizeValidationError error => new()
             {
@@ -82,7 +83,7 @@ public sealed class ValidationErrorDataTemplate : IDataTemplate
                     _appResourceService.GetResource<string>("Lang.MaxSizeReached"),
                     error
                 ),
-                Classes = { "plain-text" },
+                Classes = { "text-wrap" },
             },
             PropertyMinSizeValidationError error => new()
             {
@@ -90,7 +91,7 @@ public sealed class ValidationErrorDataTemplate : IDataTemplate
                     _appResourceService.GetResource<string>("Lang.MinSizeNotReached"),
                     error
                 ),
-                Classes = { "plain-text" },
+                Classes = { "text-wrap" },
             },
             PropertyEqualValidationError error => new()
             {
@@ -98,12 +99,12 @@ public sealed class ValidationErrorDataTemplate : IDataTemplate
                     _appResourceService.GetResource<string>("Lang.NotEqualError"),
                     error
                 ),
-                Classes = { "plain-text" },
+                Classes = { "text-wrap" },
             },
             UnauthorizedValidationError => new()
             {
                 Text = _appResourceService.GetResource<string>("Lang.Unauthorized"),
-                Classes = { "plain-text" },
+                Classes = { "text-wrap" },
             },
             ConnectionValidationError error => new()
             {
@@ -111,7 +112,7 @@ public sealed class ValidationErrorDataTemplate : IDataTemplate
                     _appResourceService.GetResource<string>("Lang.ConnectionValidationError"),
                     error.Resurce
                 ),
-                Classes = { "plain-text" },
+                Classes = { "text-wrap" },
             },
             HttpStatusCodeValidationError error => new()
             {
@@ -119,12 +120,12 @@ public sealed class ValidationErrorDataTemplate : IDataTemplate
                     _appResourceService.GetResource<string>("Lang.HttpStatusCodeValidationError"),
                     error
                 ),
-                Classes = { "plain-text" },
+                Classes = { "text-wrap" },
             },
             _ => new SelectableTextBlock()
             {
                 Text = $"Not found \"{param.GetType()}\"",
-                Classes = { "plain-text" },
+                Classes = { "text-wrap" },
             },
         };
     }
