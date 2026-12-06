@@ -244,4 +244,5 @@
     <s:String x:Key="Lang.Online">Онлайн</s:String>
     <s:String x:Key="Lang.NotEqualError">"{PropertyName}" не дорівнює "{SecondPropertyName}"</s:String>
     <s:String x:Key="Lang.HttpStatusCodeValidationError">Помилка запиту до "{Uri}". Статус: "{StatusCode}". Відповідь: "{Content}"</s:String>
+    <s:String x:Key="Lang.Clipboard">Буфер обміну</s:String>
 </ResourceDictionary>

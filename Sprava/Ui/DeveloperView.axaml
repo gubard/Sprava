@@ -8,11 +8,11 @@
              x:DataType="ui:DeveloperViewModel">
     <Grid RowDefinitions="*,Auto">
         <ScrollViewer Classes="vertical-scroll">
-            <Grid ColumnDefinitions="Auto,5,*" RowDefinitions="Auto,Auto,Auto,Auto">
+            <Grid ColumnDefinitions="Auto,5,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
                 <TextBlock Text="{DynamicResource Lang.SizeType}" />
-                <TextBlock Grid.Column="2" Classes="plain-text" Text="{Binding DesignSizeType}" />
+                <TextBlock Grid.Column="2" Text="{Binding DesignSizeType}" />
                 <TextBlock Grid.Row="1" Text="{DynamicResource Lang.TopLevelType}" />
-                <TextBlock Grid.Row="1" Grid.Column="2" Classes="plain-text" Text="{Binding TopLevelType}" />
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding TopLevelType}" />
                 <TextBlock Grid.Row="2" Text="{DynamicResource Lang.TopLevelClasses}" />
 
                 <ItemsControl Grid.Row="2" Grid.Column="2" Classes="horizontal-wrap" ItemsSource="{Binding Classes}">
@@ -22,8 +22,10 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-
-                <ContentControl Grid.Row="3" Grid.ColumnSpan="3" Content="{Binding Logs}" />
+                
+                <TextBlock Grid.Row="3" Text="{DynamicResource Lang.Clipboard}" />
+                <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding TopLevel.Clipboard}" />
+                <ContentControl Grid.Row="4" Grid.ColumnSpan="3" Content="{Binding Logs}" />
             </Grid>
         </ScrollViewer>
 
