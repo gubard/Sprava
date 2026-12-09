@@ -1,128 +1,164 @@
-<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:ui="clr-namespace:Sprava.Ui"
-             xmlns:c="clr-namespace:Inanna.Controls;assembly=Inanna"
-             xmlns:ih="clr-namespace:Inanna.Helpers;assembly=Inanna"
-             xmlns:cui="clr-namespace:Cromwell.Ui;assembly=Cromwell"
-             xmlns:dui="clr-namespace:Diocles.Ui;assembly=Diocles"
-             xmlns:cu="clr-namespace:Cai.Ui;assembly=Cai"
-             xmlns:pui="clr-namespace:Pheidippides.Ui;assembly=Pheidippides"
-             xmlns:ip="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent"
-             xmlns:s="clr-namespace:Inanna.Converters;assembly=Inanna"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="Sprava.Ui.PaneView"
-             x:DataType="ui:PaneViewModel"
-             Classes="m-5">
-    <ScrollViewer Classes="vertical-scroll">
+<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:ui="clr-namespace:Sprava.Ui"
+  xmlns:c="clr-namespace:Inanna.Controls;assembly=Inanna"
+  xmlns:ih="clr-namespace:Inanna.Helpers;assembly=Inanna"
+  xmlns:cui="clr-namespace:Cromwell.Ui;assembly=Cromwell"
+  xmlns:dui="clr-namespace:Diocles.Ui;assembly=Diocles"
+  xmlns:cu="clr-namespace:Cai.Ui;assembly=Cai"
+  xmlns:pui="clr-namespace:Pheidippides.Ui;assembly=Pheidippides"
+  xmlns:ip="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent"
+  xmlns:s="clr-namespace:Inanna.Converters;assembly=Inanna"
+  mc:Ignorable="d"
+  d:DesignWidth="800"
+  d:DesignHeight="450"
+  x:Class="Sprava.Ui.PaneView"
+  x:DataType="ui:PaneViewModel"
+  Classes="m-5"
+>
+  <ScrollViewer Classes="vertical-scroll">
+    <StackPanel>
+      <c:GroupBoxControl>
+        <c:GroupBoxControl.Header>
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="align-left-center text-wrap" Text="{Binding AppState.User.Login}" />
+            <Button
+              Grid.Column="1"
+              Classes="mini p-5"
+              Content="{ip:SymbolIcon Dismiss}"
+              Command="{Binding $parent[ui:PaneView].ViewModel.InannaCommands.HidePaneCommand}"
+            />
+          </Grid>
+        </c:GroupBoxControl.Header>
+
         <StackPanel>
-            <c:GroupBoxControl>
-                <c:GroupBoxControl.Header>
-                    <Grid ColumnDefinitions="*,Auto">
-                        <TextBlock Classes="align-left-center text-wrap" Text="{Binding AppState.User.Login}" />
-                        <Button Grid.Column="1"
-                                Classes="mini p-5"
-                                Content="{ip:SymbolIcon Dismiss}"
-                                Command="{Binding $parent[ui:PaneView].ViewModel.InannaCommands.HidePaneCommand}" />
-                    </Grid>
-                </c:GroupBoxControl.Header>
+          <Grid ColumnDefinitions="*,Auto">
+            <Button
+              Classes="align-stretch"
+              Content="{DynamicResource Lang.ToDos}"
+              Command="{Binding InannaCommands.NavigateToCommand}"
+              CommandParameter="{x:Type dui:RootToDosViewModel}"
+              Click="PaneButtonOnClick"
+            />
 
-                <StackPanel>
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Button Classes="align-stretch"
-                                Content="{DynamicResource Lang.ToDos}"
-                                Command="{Binding InannaCommands.NavigateToCommand}"
-                                CommandParameter="{x:Type dui:RootToDosViewModel}"
-                                Click="PaneButtonOnClick" />
+            <StackPanel Grid.Column="1" Classes="horizontal">
+              <Button
+                Content="{ip:SymbolIcon Search}"
+                Command="{Binding InannaCommands.NavigateToCommand}"
+                CommandParameter="{x:Type dui:SearchToDoViewModel}"
+                Click="PaneButtonOnClick"
+              />
+              <Button
+                Content="{ip:SymbolIcon ArrowForward}"
+                Command="{Binding DioclesCommands.OpenCurrentToDoCommand}"
+                Click="PaneButtonOnClick"
+              />
+            </StackPanel>
+          </Grid>
 
-                        <StackPanel Grid.Column="1" Classes="horizontal">
-                            <Button Content="{ip:SymbolIcon Search}"
-                                    Command="{Binding InannaCommands.NavigateToCommand}"
-                                    CommandParameter="{x:Type dui:SearchToDoViewModel}"
-                                    Click="PaneButtonOnClick" />
-                            <Button Content="{ip:SymbolIcon ArrowForward}"
-                                    Command="{Binding DioclesCommands.OpenCurrentToDoCommand}"
-                                    Click="PaneButtonOnClick" />
-                        </StackPanel>
-                    </Grid>
-
-                    <Button Classes="align-stretch"
-                            Content="{DynamicResource Lang.Credentials}"
-                            Command="{Binding InannaCommands.NavigateToCommand}"
-                            CommandParameter="{x:Type cui:RootCredentialsViewModel}"
-                            Click="PaneButtonOnClick" />
-                    <Button Classes="align-stretch"
-                            Content="{DynamicResource Lang.Alarms}"
-                            Command="{Binding InannaCommands.NavigateToCommand}"
-                            CommandParameter="{x:Type pui:AlarmsViewModel}"
-                            Click="PaneButtonOnClick" />
-                    <Button Classes="align-stretch"
-                            Content="{DynamicResource Lang.FileSystem}"
-                            Command="{Binding InannaCommands.NavigateToCommand}"
-                            CommandParameter="{x:Type cu:FilesPanelViewModel}"
-                            Click="PaneButtonOnClick" />
-                    <Button Classes="align-stretch"
-                            Content="{DynamicResource Lang.Settings}"
-                            Command="{Binding ShowSettingsViewCommand}"
-                            Click="PaneButtonOnClick" />
-                    <Button Classes="align-stretch"
-                            Content="{DynamicResource Lang.Developer}"
-                            Command="{Binding InannaCommands.NavigateToCommand}"
-                            CommandParameter="{x:Type ui:DeveloperViewModel}"
-                            Click="PaneButtonOnClick" />
-                    <Button Classes="align-stretch"
-                            Content="{DynamicResource Lang.Logout}"
-                            Command="{Binding SpravaCommands.LogoutCommand}"
-                            Click="PaneButtonOnClick" />
-                </StackPanel>
-            </c:GroupBoxControl>
-
-            <c:GroupBoxControl Header="{DynamicResource Lang.Credentials}"
-                               IsVisible="{Binding Credentials.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static ih:Numbers.Int32_0}}">
-                <ItemsControl ItemsSource="{Binding Credentials}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Grid ColumnDefinitions="*,Auto">
-                                <Button Classes="align-stretch"
-                                        Command="{Binding $parent[ui:PaneView].ViewModel.CromwellCommands.GeneratePasswordCommand}"
-                                        CommandParameter="{Binding}"
-                                        Click="PaneButtonOnClick">
-                                    <TextBlock Classes="align-left" Text="{Binding Name}" />
-                                </Button>
-
-                                <Button Grid.Column="1"
-                                        Command="{Binding $parent[ui:PaneView].ViewModel.CromwellCommands.LoginToClipboardCommand}"
-                                        CommandParameter="{Binding}"
-                                        Content="{ip:SymbolIcon InPrivateAccount}" />
-                            </Grid>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </c:GroupBoxControl>
-
-            <c:GroupBoxControl Header="{DynamicResource Lang.ToDos}"
-                               IsVisible="{Binding ToDos.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static ih:Numbers.Int32_0}}">
-                <ItemsControl ItemsSource="{Binding ToDos}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Grid ColumnDefinitions="*,Auto">
-                                <Button Classes="align-stretch"
-                                        Command="{Binding $parent[ui:PaneView].ViewModel.DioclesCommands.OpenToDosCommand}"
-                                        CommandParameter="{Binding}"
-                                        Click="PaneButtonOnClick">
-                                    <TextBlock Classes="align-left" Text="{Binding Name}" />
-                                </Button>
-
-                                <Button Grid.Column="1"
-                                        Content="{ip:SymbolIcon Dismiss}"
-                                        Command="{Binding $parent[ui:PaneView].ViewModel.UnbookmarkToDoCommand}"
-                                        CommandParameter="{Binding}" />
-                            </Grid>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </c:GroupBoxControl>
+          <Button
+            Classes="align-stretch"
+            Content="{DynamicResource Lang.Credentials}"
+            Command="{Binding InannaCommands.NavigateToCommand}"
+            CommandParameter="{x:Type cui:RootCredentialsViewModel}"
+            Click="PaneButtonOnClick"
+          />
+          <Button
+            Classes="align-stretch"
+            Content="{DynamicResource Lang.Alarms}"
+            Command="{Binding InannaCommands.NavigateToCommand}"
+            CommandParameter="{x:Type pui:AlarmsViewModel}"
+            Click="PaneButtonOnClick"
+          />
+          <Button
+            Classes="align-stretch"
+            Content="{DynamicResource Lang.FileSystem}"
+            Command="{Binding InannaCommands.NavigateToCommand}"
+            CommandParameter="{x:Type cu:FilesPanelViewModel}"
+            Click="PaneButtonOnClick"
+          />
+          <Button
+            Classes="align-stretch"
+            Content="{DynamicResource Lang.Settings}"
+            Command="{Binding ShowSettingsViewCommand}"
+            Click="PaneButtonOnClick"
+          />
+          <Button
+            Classes="align-stretch"
+            Content="{DynamicResource Lang.Developer}"
+            Command="{Binding InannaCommands.NavigateToCommand}"
+            CommandParameter="{x:Type ui:DeveloperViewModel}"
+            Click="PaneButtonOnClick"
+          />
+          <Button
+            Classes="align-stretch"
+            Content="{DynamicResource Lang.Logout}"
+            Command="{Binding SpravaCommands.LogoutCommand}"
+            Click="PaneButtonOnClick"
+          />
         </StackPanel>
-    </ScrollViewer>
+      </c:GroupBoxControl>
+
+      <c:GroupBoxControl
+        Header="{DynamicResource Lang.Credentials}"
+        IsVisible="{Binding Credentials.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static ih:Numbers.Int32_0}}"
+      >
+        <ItemsControl ItemsSource="{Binding Credentials}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Grid ColumnDefinitions="*,Auto">
+                <Button
+                  Classes="align-stretch"
+                  Command="{Binding $parent[ui:PaneView].ViewModel.CromwellCommands.GeneratePasswordCommand}"
+                  CommandParameter="{Binding}"
+                  Click="PaneButtonOnClick"
+                >
+                  <TextBlock Classes="align-left" Text="{Binding Name}" />
+                </Button>
+
+                <Button
+                  Grid.Column="1"
+                  Command="{Binding $parent[ui:PaneView].ViewModel.CromwellCommands.LoginToClipboardCommand}"
+                  CommandParameter="{Binding}"
+                  Content="{ip:SymbolIcon InPrivateAccount}"
+                />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </c:GroupBoxControl>
+
+      <c:GroupBoxControl
+        Header="{DynamicResource Lang.ToDos}"
+        IsVisible="{Binding ToDos.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static ih:Numbers.Int32_0}}"
+      >
+        <ItemsControl ItemsSource="{Binding ToDos}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Grid ColumnDefinitions="*,Auto">
+                <Button
+                  Classes="align-stretch"
+                  Command="{Binding $parent[ui:PaneView].ViewModel.DioclesCommands.OpenToDosCommand}"
+                  CommandParameter="{Binding}"
+                  Click="PaneButtonOnClick"
+                >
+                  <TextBlock Classes="align-left" Text="{Binding Name}" />
+                </Button>
+
+                <Button
+                  Grid.Column="1"
+                  Content="{ip:SymbolIcon Dismiss}"
+                  Command="{Binding $parent[ui:PaneView].ViewModel.UnbookmarkToDoCommand}"
+                  CommandParameter="{Binding}"
+                />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </c:GroupBoxControl>
+    </StackPanel>
+  </ScrollViewer>
 </UserControl>

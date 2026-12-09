@@ -51,109 +51,123 @@ public static class ConverterIntegrationTest
 
         using (var source = new UltraLiteDatabase(new ConnectionString(sourcePath)))
         {
-            source.GetFileEntityCollection().Insert(
-                new FileEntity { Id = fileId, Name = "primary" }.ToBsonDocument()
-            );
+            source
+                .GetFileEntityCollection()
+                .Insert(new FileEntity { Id = fileId, Name = "primary" }.ToBsonDocument());
 
-            source.GetFileEntityCollection().Insert(
-                new BsonDocument { ["_id"] = Guid.NewGuid(), ["Name"] = "partial" }
-            );
+            source
+                .GetFileEntityCollection()
+                .Insert(new BsonDocument { ["_id"] = Guid.NewGuid(), ["Name"] = "partial" });
 
-            source.GetToDoEntityCollection().Insert(
-                new ToDoEntity
-                {
-                    Id = childToDoId,
-                    Name = "child",
-                    ParentId = parentToDoId,
-                    OrderIndex = 4_000_000_001,
-                    DueDate = new DateOnly(2025, 6, 7),
-                }.ToBsonDocument()
-            );
+            source
+                .GetToDoEntityCollection()
+                .Insert(
+                    new ToDoEntity
+                    {
+                        Id = childToDoId,
+                        Name = "child",
+                        ParentId = parentToDoId,
+                        OrderIndex = 4_000_000_001,
+                        DueDate = new DateOnly(2025, 6, 7),
+                    }.ToBsonDocument()
+                );
 
-            source.GetToDoEntityCollection().Insert(
-                new ToDoEntity { Id = parentToDoId, Name = "parent" }.ToBsonDocument()
-            );
+            source
+                .GetToDoEntityCollection()
+                .Insert(new ToDoEntity { Id = parentToDoId, Name = "parent" }.ToBsonDocument());
 
-            source.GetCredentialEntityCollection().Insert(
-                new CredentialEntity
-                {
-                    Id = childCredentialId,
-                    Name = "child credential",
-                    ParentId = parentCredentialId,
-                }.ToBsonDocument()
-            );
+            source
+                .GetCredentialEntityCollection()
+                .Insert(
+                    new CredentialEntity
+                    {
+                        Id = childCredentialId,
+                        Name = "child credential",
+                        ParentId = parentCredentialId,
+                    }.ToBsonDocument()
+                );
 
-            source.GetCredentialEntityCollection().Insert(
-                new CredentialEntity { Id = parentCredentialId, Name = "parent credential" }
-                    .ToBsonDocument()
-            );
+            source
+                .GetCredentialEntityCollection()
+                .Insert(
+                    new CredentialEntity
+                    {
+                        Id = parentCredentialId,
+                        Name = "parent credential",
+                    }.ToBsonDocument()
+                );
 
-            source.GetFileObjectEntityCollection().Insert(
-                new FileObjectEntity
-                {
-                    Id = fileObjectId,
-                    Description = "file object",
-                    Path = "documents/item.bin",
-                    Hash = "sample-hash",
-                    Data = blob,
-                }.ToBsonDocument()
-            );
+            source
+                .GetFileObjectEntityCollection()
+                .Insert(
+                    new FileObjectEntity
+                    {
+                        Id = fileObjectId,
+                        Description = "file object",
+                        Path = "documents/item.bin",
+                        Hash = "sample-hash",
+                        Data = blob,
+                    }.ToBsonDocument()
+                );
 
-            source.GetAlarmEntityCollection().Insert(
-                new AlarmEntity
-                {
-                    Id = alarmId,
-                    Name = "alarm",
-                    DueDateTime = dueDateTime,
-                    IsCompleted = true,
-                }.ToBsonDocument()
-            );
+            source
+                .GetAlarmEntityCollection()
+                .Insert(
+                    new AlarmEntity
+                    {
+                        Id = alarmId,
+                        Name = "alarm",
+                        DueDateTime = dueDateTime,
+                        IsCompleted = true,
+                    }.ToBsonDocument()
+                );
 
             var eventDocument = new EventEntity
-                {
-                    EntityId = fileId,
-                    EntityType = nameof(FileEntity),
-                    EntityProperty = nameof(FileEntity.Name),
-                    UserId = "test-user",
-                    CreatedAt = dueDateTime,
-                    EntityUInt32Value = 4_000_000_001,
-                    EntityByteArrayValue = blob,
-                    EntityDateTimeOffsetValue = dueDateTime,
-                    EntityDateOnlyValue = new DateOnly(2024, 2, 29),
-                    EntityTimeOnlyValue = new TimeOnly(12, 34, 56),
-                    EntityTimeSpanValue = TimeSpan.FromMinutes(90),
-                    TransactionId = Guid.NewGuid(),
-                }.ToBsonDocument();
+            {
+                EntityId = fileId,
+                EntityType = nameof(FileEntity),
+                EntityProperty = nameof(FileEntity.Name),
+                UserId = "test-user",
+                CreatedAt = dueDateTime,
+                EntityUInt32Value = 4_000_000_001,
+                EntityByteArrayValue = blob,
+                EntityDateTimeOffsetValue = dueDateTime,
+                EntityDateOnlyValue = new DateOnly(2024, 2, 29),
+                EntityTimeOnlyValue = new TimeOnly(12, 34, 56),
+                EntityTimeSpanValue = TimeSpan.FromMinutes(90),
+                TransactionId = Guid.NewGuid(),
+            }.ToBsonDocument();
             eventDocument["_id"] = 1001L;
             source.GetEventEntityCollection().Insert(eventDocument);
 
-            source.GetObjectEntityCollection().Insert(
-                new ObjectEntity
-                {
-                    Key = "test-object",
-                    Content = blob,
-                    ContentType = "json",
-                }.ToBsonDocument()
-            );
+            source
+                .GetObjectEntityCollection()
+                .Insert(
+                    new ObjectEntity
+                    {
+                        Key = "test-object",
+                        Content = blob,
+                        ContentType = "json",
+                    }.ToBsonDocument()
+                );
 
-            source.GetIdempotentEntityCollection().Insert(
-                new IdempotentEntity
-                {
-                    Id = idempotentId,
-                    Data = blob,
-                    DataType = "json",
-                    CreatedAt = dueDateTime,
-                }.ToBsonDocument()
-            );
+            source
+                .GetIdempotentEntityCollection()
+                .Insert(
+                    new IdempotentEntity
+                    {
+                        Id = idempotentId,
+                        Data = blob,
+                        DataType = "json",
+                        CreatedAt = dueDateTime,
+                    }.ToBsonDocument()
+                );
         }
 
         var sourceBefore = await System.IO.File.ReadAllBytesAsync(sourcePath);
         var counts = await LiteDbToSqliteConverter.ConvertAsync(sourcePath, destinationPath);
         var sourceAfter = await System.IO.File.ReadAllBytesAsync(sourcePath);
-        Assert(
-            sourceBefore.SequenceEqual(sourceAfter),
-            "source remains unchanged"
-        );
+        Assert(sourceBefore.SequenceEqual(sourceAfter), "source remains unchanged");
 
         Assert(counts["FileEntity"] == 2, "FileEntity count");
         Assert(counts["ToDoEntity"] == 2, "ToDoEntity count");
@@ -166,7 +180,10 @@ public static class ConverterIntegrationTest
 
         await using var connection = await OpenSqliteAsync(destinationPath);
 
-        Assert(await ReadInt64Async(connection, "SELECT COUNT(*) FROM Migrations") > 0, "migrations");
+        Assert(
+            await ReadInt64Async(connection, "SELECT COUNT(*) FROM Migrations") > 0,
+            "migrations"
+        );
         Assert(await ReadInt64Async(connection, "SELECT COUNT(*) FROM Files") == 2, "Files rows");
         Assert(await ReadInt64Async(connection, "SELECT COUNT(*) FROM ToDos") == 2, "ToDos rows");
         Assert(
@@ -179,17 +196,18 @@ public static class ConverterIntegrationTest
         );
         Assert(await ReadInt64Async(connection, "SELECT COUNT(*) FROM Alarms") == 1, "Alarms rows");
         Assert(await ReadInt64Async(connection, "SELECT COUNT(*) FROM Events") == 1, "Events rows");
-        Assert(await ReadInt64Async(connection, "SELECT COUNT(*) FROM Objects") == 1, "Objects rows");
+        Assert(
+            await ReadInt64Async(connection, "SELECT COUNT(*) FROM Objects") == 1,
+            "Objects rows"
+        );
         Assert(
             await ReadInt64Async(connection, "SELECT COUNT(*) FROM Idempotents") == 1,
             "Idempotents rows"
         );
 
         Assert(
-            await ReadStringAsync(
-                connection,
-                "SELECT Icon FROM Files WHERE Name = 'partial'"
-            ) == string.Empty,
+            await ReadStringAsync(connection, "SELECT Icon FROM Files WHERE Name = 'partial'")
+                == string.Empty,
             "default value for missing FileEntity fields"
         );
         var storedOrderIndex = await ReadInt64Async(
@@ -205,16 +223,17 @@ public static class ConverterIntegrationTest
             connection,
             "SELECT Id FROM Credentials WHERE Name = 'parent credential'"
         );
-        Assert(
-            storedCredentialParentId == storedParentCredentialId,
-            "credential self-reference"
-        );
+        Assert(storedCredentialParentId == storedParentCredentialId, "credential self-reference");
         Assert(Guid.Parse(storedCredentialParentId!) == parentCredentialId, "credential parent ID");
         Assert(
-            Guid.Parse((await ReadStringAsync(
-                connection,
-                "SELECT Id FROM Credentials WHERE Name = 'child credential'"
-            ))!) == childCredentialId,
+            Guid.Parse(
+                (
+                    await ReadStringAsync(
+                        connection,
+                        "SELECT Id FROM Credentials WHERE Name = 'child credential'"
+                    )
+                )!
+            ) == childCredentialId,
             "credential ID"
         );
         Assert(
@@ -223,17 +242,17 @@ public static class ConverterIntegrationTest
             "ToDo date"
         );
         Assert(
-            await ReadInt64Async(
-                connection,
-                "SELECT DueDateTime FROM Alarms WHERE Name = 'alarm'"
-            ) == dueDateTime.UtcTicks,
+            await ReadInt64Async(connection, "SELECT DueDateTime FROM Alarms WHERE Name = 'alarm'")
+                == dueDateTime.UtcTicks,
             "alarm timestamp"
         );
         Assert(
-            (await ReadBytesAsync(
-                connection,
-                "SELECT Data FROM FileObjects WHERE Path = 'documents/item.bin'"
-            )).SequenceEqual(blob),
+            (
+                await ReadBytesAsync(
+                    connection,
+                    "SELECT Data FROM FileObjects WHERE Path = 'documents/item.bin'"
+                )
+            ).SequenceEqual(blob),
             "file object binary data"
         );
         Assert(
@@ -244,17 +263,17 @@ public static class ConverterIntegrationTest
             "file object hash"
         );
         Assert(
-            (await ReadBytesAsync(
-                connection,
-                "SELECT Data FROM Idempotents WHERE DataType = 'json'"
-            )).SequenceEqual(blob),
+            (
+                await ReadBytesAsync(
+                    connection,
+                    "SELECT Data FROM Idempotents WHERE DataType = 'json'"
+                )
+            ).SequenceEqual(blob),
             "idempotent binary data"
         );
         Assert(
-            await ReadInt64Async(
-                connection,
-                "SELECT EntityUInt32Value FROM Events"
-            ) == 4_000_000_001,
+            await ReadInt64Async(connection, "SELECT EntityUInt32Value FROM Events")
+                == 4_000_000_001,
             "event unsigned value"
         );
         Assert(
@@ -281,7 +300,9 @@ public static class ConverterIntegrationTest
             "event time span"
         );
         Assert(
-            (await ReadBytesAsync(connection, "SELECT EntityByteArrayValue FROM Events")).SequenceEqual(blob),
+            (
+                await ReadBytesAsync(connection, "SELECT EntityByteArrayValue FROM Events")
+            ).SequenceEqual(blob),
             "event binary data"
         );
     }
@@ -293,9 +314,11 @@ public static class ConverterIntegrationTest
 
         using (var source = new UltraLiteDatabase(new ConnectionString(sourcePath)))
         {
-            source.GetFileEntityCollection().Insert(
-                new FileEntity { Id = Guid.NewGuid(), Name = "discarded" }.ToBsonDocument()
-            );
+            source
+                .GetFileEntityCollection()
+                .Insert(
+                    new FileEntity { Id = Guid.NewGuid(), Name = "discarded" }.ToBsonDocument()
+                );
             source.DropFileEntityCollection();
         }
 
@@ -304,7 +327,10 @@ public static class ConverterIntegrationTest
         Assert(counts.Values.All(count => count == 0), "empty source counts");
 
         await using var connection = await OpenSqliteAsync(destinationPath);
-        Assert(await ReadInt64Async(connection, "SELECT COUNT(*) FROM Migrations") > 0, "empty schema");
+        Assert(
+            await ReadInt64Async(connection, "SELECT COUNT(*) FROM Migrations") > 0,
+            "empty schema"
+        );
     }
 
     private static async Task VerifyExistingDestinationIsPreservedAsync(string directory)
@@ -329,8 +355,7 @@ public static class ConverterIntegrationTest
 
         using (var source = new UltraLiteDatabase(new ConnectionString(sourcePath)))
         {
-            source.GetCollection("FileEntity")
-                .Insert(new BsonDocument { ["_id"] = "not-a-guid" });
+            source.GetCollection("FileEntity").Insert(new BsonDocument { ["_id"] = "not-a-guid" });
         }
 
         await AssertThrowsAsync<Exception>(
@@ -340,7 +365,9 @@ public static class ConverterIntegrationTest
 
         Assert(!System.IO.File.Exists(destinationPath), "failed conversion leaves no destination");
         Assert(
-            !Directory.EnumerateFiles(directory).Any(path => path.StartsWith(destinationPath, StringComparison.Ordinal)),
+            !Directory
+                .EnumerateFiles(directory)
+                .Any(path => path.StartsWith(destinationPath, StringComparison.Ordinal)),
             "failed conversion removes its temporary output"
         );
     }
@@ -352,14 +379,16 @@ public static class ConverterIntegrationTest
 
         using (var source = new UltraLiteDatabase(new ConnectionString(sourcePath)))
         {
-            source.GetCredentialEntityCollection().Insert(
-                new CredentialEntity
-                {
-                    Id = Guid.NewGuid(),
-                    Name = "orphan",
-                    ParentId = Guid.NewGuid(),
-                }.ToBsonDocument()
-            );
+            source
+                .GetCredentialEntityCollection()
+                .Insert(
+                    new CredentialEntity
+                    {
+                        Id = Guid.NewGuid(),
+                        Name = "orphan",
+                        ParentId = Guid.NewGuid(),
+                    }.ToBsonDocument()
+                );
         }
 
         await AssertThrowsAsync<InvalidDataException>(
@@ -368,7 +397,9 @@ public static class ConverterIntegrationTest
         );
         Assert(!System.IO.File.Exists(destinationPath), "orphan leaves no destination");
         Assert(
-            !Directory.EnumerateFiles(directory).Any(path => path.StartsWith(destinationPath, StringComparison.Ordinal)),
+            !Directory
+                .EnumerateFiles(directory)
+                .Any(path => path.StartsWith(destinationPath, StringComparison.Ordinal)),
             "orphan removes temporary files"
         );
     }
@@ -394,7 +425,9 @@ public static class ConverterIntegrationTest
                 );
             }
 
-            collection.Insert(new CredentialEntity { Id = parentId, Name = "parent" }.ToBsonDocument());
+            collection.Insert(
+                new CredentialEntity { Id = parentId, Name = "parent" }.ToBsonDocument()
+            );
             Assert(
                 collection.FindAll().Last()["_id"].AsGuid == parentId,
                 "parent is read after multiple child batches"
@@ -404,7 +437,10 @@ public static class ConverterIntegrationTest
         var counts = await LiteDbToSqliteConverter.ConvertAsync(sourcePath, destinationPath);
         Assert(counts["CredentialEntity"] == 26, "forward references across batches");
         await using var connection = await OpenSqliteAsync(destinationPath);
-        Assert(await ReadInt64Async(connection, "SELECT COUNT(*) FROM Credentials") == 26, "all credentials imported");
+        Assert(
+            await ReadInt64Async(connection, "SELECT COUNT(*) FROM Credentials") == 26,
+            "all credentials imported"
+        );
     }
 
     private static async Task<SqliteConnection> OpenSqliteAsync(string path)
@@ -468,10 +504,7 @@ public static class ConverterIntegrationTest
         }
     }
 
-    private static async Task AssertThrowsAsync<TException>(
-        Func<Task> action,
-        string scenario
-    )
+    private static async Task AssertThrowsAsync<TException>(Func<Task> action, string scenario)
         where TException : Exception
     {
         try

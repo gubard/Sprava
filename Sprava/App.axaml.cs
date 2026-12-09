@@ -20,29 +20,24 @@ public sealed class App : InannaApplication
 {
     static App()
     {
-        DefaultBsonDocument.AddDefaultBsonDocument(
-            nameof(FileEntity),
-            i => new FileEntity { Id = i }.ToBsonDocument()
+        DefaultBsonDocument.AddDefaultBsonDocument(nameof(FileEntity), i =>
+            new FileEntity { Id = i }.ToBsonDocument()
         );
 
-        DefaultBsonDocument.AddDefaultBsonDocument(
-            nameof(ToDoEntity),
-            i => new ToDoEntity { Id = i }.ToBsonDocument()
+        DefaultBsonDocument.AddDefaultBsonDocument(nameof(ToDoEntity), i =>
+            new ToDoEntity { Id = i }.ToBsonDocument()
         );
 
-        DefaultBsonDocument.AddDefaultBsonDocument(
-            nameof(CredentialEntity),
-            i => new CredentialEntity { Id = i }.ToBsonDocument()
+        DefaultBsonDocument.AddDefaultBsonDocument(nameof(CredentialEntity), i =>
+            new CredentialEntity { Id = i }.ToBsonDocument()
         );
 
-        DefaultBsonDocument.AddDefaultBsonDocument(
-            nameof(FileObjectEntity),
-            i => new FileObjectEntity { Id = i }.ToBsonDocument()
+        DefaultBsonDocument.AddDefaultBsonDocument(nameof(FileObjectEntity), i =>
+            new FileObjectEntity { Id = i }.ToBsonDocument()
         );
 
-        DefaultBsonDocument.AddDefaultBsonDocument(
-            nameof(AlarmEntity),
-            i => new AlarmEntity { Id = i }.ToBsonDocument()
+        DefaultBsonDocument.AddDefaultBsonDocument(nameof(AlarmEntity), i =>
+            new AlarmEntity { Id = i }.ToBsonDocument()
         );
     }
 

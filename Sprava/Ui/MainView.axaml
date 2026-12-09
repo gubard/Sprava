@@ -1,48 +1,58 @@
-<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:c="clr-namespace:Inanna.Controls;assembly=Inanna"
-             xmlns:ui="clr-namespace:Sprava.Ui"
-             xmlns:h="clr-namespace:Inanna.Helpers;assembly=Inanna"
-             xmlns:s="clr-namespace:Inanna.Converters;assembly=Inanna"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="Sprava.Ui.MainView"
-             x:DataType="ui:MainViewModel">
-    <Panel x:Name="PART_Panel">
-        <ExperimentalAcrylicBorder IsHitTestVisible="False">
-            <ExperimentalAcrylicBorder.Material>
-                <ExperimentalAcrylicMaterial
-                    BackgroundSource="Digger"
-                    TintColor="{DynamicResource TintColor}"
-                    TintOpacity="1"
-                    MaterialOpacity="0.65" />
-            </ExperimentalAcrylicBorder.Material>
-        </ExperimentalAcrylicBorder>
+<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:c="clr-namespace:Inanna.Controls;assembly=Inanna"
+  xmlns:ui="clr-namespace:Sprava.Ui"
+  xmlns:h="clr-namespace:Inanna.Helpers;assembly=Inanna"
+  xmlns:s="clr-namespace:Inanna.Converters;assembly=Inanna"
+  mc:Ignorable="d"
+  d:DesignWidth="800"
+  d:DesignHeight="450"
+  x:Class="Sprava.Ui.MainView"
+  x:DataType="ui:MainViewModel"
+>
+  <Panel x:Name="PART_Panel">
+    <ExperimentalAcrylicBorder IsHitTestVisible="False">
+      <ExperimentalAcrylicBorder.Material>
+        <ExperimentalAcrylicMaterial
+          BackgroundSource="Digger"
+          TintColor="{DynamicResource TintColor}"
+          TintOpacity="1"
+          MaterialOpacity="0.65"
+        />
+      </ExperimentalAcrylicBorder.Material>
+    </ExperimentalAcrylicBorder>
 
-        <Grid RowDefinitions="*,Auto">
-            <c:DialogControl Identifier="MessageBox" Classes="adaptive-dialog-control">
-                <c:NotificationPanel Identifier="Notifications">
-                    <Grid ColumnDefinitions="Auto,*" >
-                        <ContentControl IsVisible="{Binding IsShowPane}" Content="{Binding Pane}"/>
-                        
-                        <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*">
-                            <ContentControl IsVisible="{Binding IsStatusBarVisible}" Content="{Binding StatusBar}" />
-                            <ContentControl Grid.Row="1" Content="{Binding NavigationBar}" />
-                            <ContentControl Grid.Row="2" Content="{Binding Stack}" />
-                        </Grid>
-                    </Grid>
-                </c:NotificationPanel>
-            </c:DialogControl>
+    <Grid RowDefinitions="*,Auto">
+      <c:DialogControl Identifier="MessageBox" Classes="adaptive-dialog-control">
+        <c:NotificationPanel Identifier="Notifications">
+          <Grid ColumnDefinitions="Auto,*">
+            <ContentControl IsVisible="{Binding IsShowPane}" Content="{Binding Pane}" />
 
-            <Rectangle Grid.Row="1" Height="{Binding MobileBottomRectangleHeight}" />
+            <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*">
+              <ContentControl
+                IsVisible="{Binding IsStatusBarVisible}"
+                Content="{Binding StatusBar}"
+              />
+              <ContentControl Grid.Row="1" Content="{Binding NavigationBar}" />
+              <ContentControl Grid.Row="2" Content="{Binding Stack}" />
+            </Grid>
+          </Grid>
+        </c:NotificationPanel>
+      </c:DialogControl>
 
-            <ProgressBar Classes="align-stretch-top"
-                         Value="{Binding ProgressService.CurrentValue}"
-                         Minimum="0"
-                         Maximum="{Binding ProgressService.NeedValue}"
-                         IsIndeterminate="{Binding ProgressService.CurrentValue, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.UInt32_1}}"
-                         IsVisible="{Binding ProgressService.NeedValue, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.UInt32_0}}" />
-        </Grid>
-    </Panel>
+      <Rectangle Grid.Row="1" Height="{Binding MobileBottomRectangleHeight}" />
+
+      <ProgressBar
+        Classes="align-stretch-top"
+        Value="{Binding ProgressService.CurrentValue}"
+        Minimum="0"
+        Maximum="{Binding ProgressService.NeedValue}"
+        IsIndeterminate="{Binding ProgressService.CurrentValue, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.UInt32_1}}"
+        IsVisible="{Binding ProgressService.NeedValue, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.UInt32_0}}"
+      />
+    </Grid>
+  </Panel>
 </UserControl>
