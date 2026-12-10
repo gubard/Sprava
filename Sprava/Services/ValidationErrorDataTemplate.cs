@@ -81,7 +81,7 @@ public sealed class ValidationErrorDataTemplate : IDataTemplate
             ),
             ConnectionValidationError error => _stringFormater.Format(
                 _appResourceService.GetResource<string>("Lang.ConnectionValidationError"),
-                error.Resurce
+                error
             ),
             HttpStatusCodeValidationError error => _stringFormater.Format(
                 _appResourceService.GetResource<string>("Lang.HttpStatusCodeValidationError"),
