@@ -28,10 +28,8 @@
     <Grid RowDefinitions="*,Auto">
       <c:DialogControl Identifier="MessageBox" Classes="adaptive-dialog-control">
         <c:NotificationPanel Identifier="Notifications">
-          <Grid ColumnDefinitions="Auto,*">
-            <ContentControl IsVisible="{Binding IsShowPane}" Content="{Binding Pane}" />
-
-            <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*">
+          <Panel>
+            <Grid RowDefinitions="Auto,Auto,*">
               <ContentControl
                 IsVisible="{Binding IsStatusBarVisible}"
                 Content="{Binding StatusBar}"
@@ -39,7 +37,14 @@
               <ContentControl Grid.Row="1" Content="{Binding NavigationBar}" />
               <ContentControl Grid.Row="2" Content="{Binding Stack}" />
             </Grid>
-          </Grid>
+
+            <ContentControl
+              Classes="align-left-stretch"
+              Content="{Binding Pane}"
+              IsVisible="{Binding IsShowPane}"
+              Background="{DynamicResource SystemControlPageBackgroundChromeLowBrush}"
+            />
+          </Panel>
         </c:NotificationPanel>
       </c:DialogControl>
 
