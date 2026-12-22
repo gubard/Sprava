@@ -288,15 +288,7 @@ public interface ISpravaServiceProvider : IServiceProvider
 
     public static ILogger GetLogger(IServiceProvider serviceProvider)
     {
-        using var loggerFactory = LoggerFactory.Create(b =>
-            b.AddProvider(new ViewLoggerProvider(serviceProvider))
-                .AddConsole()
-#if DEBUG
-                .SetMinimumLevel(LogLevel.Trace)
-#else
-                .SetMinimumLevel(LogLevel.Information)
-#endif
-        );
+        using var loggerFactory = CreateLoggerFactory(serviceProvider);
 
         var logger = loggerFactory.CreateLogger("App");
 
@@ -305,19 +297,31 @@ public interface ISpravaServiceProvider : IServiceProvider
 
     public static ILogger<T> GetLoggerT<T>(IServiceProvider serviceProvider)
     {
-        using var loggerFactory = LoggerFactory.Create(b =>
-            b.AddProvider(new ViewLoggerProvider(serviceProvider))
-                .AddConsole()
-#if DEBUG
-                .SetMinimumLevel(LogLevel.Trace)
-#else
-                .SetMinimumLevel(LogLevel.Information)
-#endif
-        );
+        using var loggerFactory = CreateLoggerFactory(serviceProvider);
 
         var logger = loggerFactory.CreateLogger<T>();
 
         return logger;
+    }
+
+    private static ILoggerFactory CreateLoggerFactory(IServiceProvider serviceProvider)
+    {
+        return LoggerFactory.Create(b =>
+        {
+            b.AddProvider(new ViewLoggerProvider(serviceProvider));
+
+            // The console logger starts a background thread, which the browser does not support.
+            if (!OperatingSystem.IsBrowser())
+            {
+                b.AddConsole();
+            }
+
+#if DEBUG
+            b.SetMinimumLevel(LogLevel.Trace);
+#else
+            b.SetMinimumLevel(LogLevel.Information);
+#endif
+        });
     }
 
     public static LangResource GetLangResource(Application app)
@@ -473,8 +477,12 @@ public interface ISpravaServiceProvider : IServiceProvider
         var handler = new HttpClientHandler();
 
 #if DEBUG
-        handler.ServerCertificateCustomValidationCallback =
-            HttpClientHandler.DangerousAcceptAnyServerCertificateValidator;
+        // The browser validates certificates itself and does not support this callback.
+        if (!OperatingSystem.IsBrowser())
+        {
+            handler.ServerCertificateCustomValidationCallback =
+                HttpClientHandler.DangerousAcceptAnyServerCertificateValidator;
+        }
 #endif
         return new(handler) { Timeout = TimeSpan.FromSeconds(10) };
     }
